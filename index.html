@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prototype</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px 0;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            flex: 1;
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left: 4px solid var(--success);
+        }
+
+        .nav-link i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .user-profile {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .user-info h4 {
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dde1e7;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .card-icon.blue {
+            background-color: rgba(67, 97, 238, 0.15);
+            color: var(--primary);
+        }
+
+        .card-icon.green {
+            background-color: rgba(76, 201, 240, 0.15);
+            color: var(--success);
+        }
+
+        .card-icon.purple {
+            background-color: rgba(114, 9, 183, 0.15);
+            color: var(--secondary);
+        }
+
+        .card-icon.pink {
+            background-color: rgba(247, 37, 133, 0.15);
+            color: var(--warning);
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-change {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .card-change.positive {
+            color: #28a745;
+        }
+
+        .card-change.negative {
+            color: #dc3545;
+        }
+
+        /* Tables */
+        .table-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 35px;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status.active {
+            background-color: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        .status.pending {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        .status.inactive {
+            background-color: rgba(108, 117, 125, 0.15);
+            color: #6c757d;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .form-control.error {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                height: 100%;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .main-content {
+                width: 100%;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <h1>DashBoard Pro</h1>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    Analytics
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="users">
+                    <i class="fas fa-users"></i>
+                    Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    Orders
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+        </ul>
+        
+        <div class="user-profile">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <h4>John Doe</h4>
+                <p>Administrator</p>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p id="pageDescription">Welcome back! Here's what's happening with your business today.</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </button>
+                <button class="btn btn-primary" id="addUserBtn">
+                    <i class="fas fa-user-plus"></i>
+                    Add User
+                </button>
+            </div>
+        </header>
+        
+        <!-- Dashboard Page -->
+        <section class="page-content active" id="dashboard-page">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Total Revenue</h3>
+                        <div class="card-icon blue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">$42,580</div>
+                    <div class="card-change positive">+12.5% from last month</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Users</h3>
+                        <div class="card-icon green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">3,842</div>
+                    <div class="card-change positive">+8.2% from last week</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Pending Orders</h3>
+                        <div class="card-icon purple">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">156</div>
+                    <div class="card-change negative">-3.4% from yesterday</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Conversion Rate</h3>
+                        <div class="card-icon pink">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">4.7%</div>
+                    <div class="card-change positive">+1.2% from last month</div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <h3 class="table-title">Recent Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-7841</td>
+                            <td>Alex Johnson</td>
+                            <td>Jun 12, 2023</td>
+                            <td>$245.99</td>
+                            <td><span class="status active">Completed</span></td>
+                            <td><button class="btn btn-secondary btn-sm">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7840</td>
+                            <td>Maria Garcia</td>
+                            <td>Jun 11, 2023</td>
+                            <td>$189.50</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td><button class="btn btn-secondary btn-sm">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7839</td>
+                            <td>David Smith</td>
+                            <td>Jun 10, 2023</td>
+                            <td>$425.75</td>
+                            <td><span class="status active">Completed</span></td>
+                            <td><button class="btn btn-secondary btn-sm">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7838</td>
+                            <td>Lisa Brown</td>
+                            <td>Jun 9, 2023</td>
+                            <td>$98.25</td>
+                            <td><span class="status inactive">Cancelled</span></td>
+                            <td><button class="btn btn-secondary btn-sm">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-primary" id="showModalBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Create New Report
+                </button>
+                <button class="btn btn-success" id="successToastBtn">
+                    <i class="fas fa-check-circle"></i>
+                    Show Success Toast
+                </button>
+            </div>
+        </section>
+        
+        <!-- Analytics Page -->
+        <section class="page-content" id="analytics-page">
+            <div class="table-container">
+                <h3 class="table-title">Analytics Overview</h3>
+                <p>This page would contain charts and detailed analytics data. For this prototype, we're showing a sample table.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current</th>
+                            <th>Previous</th>
+                            <th>Change</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Page Views</td>
+                            <td>45,821</td>
+                            <td>42,156</td>
+                            <td>+8.7%</td>
+                            <td><i class="fas fa-arrow-up positive"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Session Duration</td>
+                            <td>4m 32s</td>
+                            <td>4m 15s</td>
+                            <td>+6.7%</td>
+                            <td><i class="fas fa-arrow-up positive"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Bounce Rate</td>
+                            <td>32.4%</td>
+                            <td>34.1%</td>
+                            <td>-5.0%</td>
+                            <td><i class="fas fa-arrow-down positive"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Users Page -->
+        <section class="page-content" id="users-page">
+            <div class="table-container">
+                <h3 class="table-title">User Management</h3>
+                <p>Manage your users, permissions, and access levels from this page.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Join Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>Administrator</td>
+                            <td>Jan 15, 2023</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>jane@example.com</td>
+                            <td>Editor</td>
+                            <td>Mar 22, 2023</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Robert Brown</td>
+                            <td>robert@example.com</td>
+                            <td>Subscriber</td>
+                            <td>Apr 10, 2023</td>
+                            <td><span class="status inactive">Inactive</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Orders Page -->
+        <section class="page-content" id="orders-page">
+            <div class="table-container">
+                <h3 class="table-title">Order Management</h3>
+                <p>View and manage all customer orders from this page.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-7841</td>
+                            <td>Alex Johnson</td>
+                            <td>Jun 12, 2023</td>
+                            <td>$245.99</td>
+                            <td><span class="status active">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7840</td>
+                            <td>Maria Garcia</td>
+                            <td>Jun 11, 2023</td>
+                            <td>$189.50</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7839</td>
+                            <td>David Smith</td>
+                            <td>Jun 10, 2023</td>
+                            <td>$425.75</td>
+                            <td><span class="status active">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Settings Page -->
+        <section class="page-content" id="settings-page">
+            <div class="table-container">
+                <h3 class="table-title">System Settings</h3>
+                <p>Configure your application settings, preferences, and system options.</p>
+                <div class="form-group">
+                    <label class="form-label">Application Name</label>
+                    <input type="text" class="form-control" value="DashBoard Pro">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Timezone</label>
+                    <select class="form-control">
+                        <option>Eastern Time (ET)</option>
+                        <option selected>Central Time (CT)</option>
+                        <option>Pacific Time (PT)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary">Save Settings</button>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal Popup -->
+    <div class="modal" id="exampleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Report</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label class="form-label" for="reportName">Report Name</label>
+                    <input type="text" class="form-control" id="reportName" placeholder="Enter report name">
+                    <div class="error-message" id="nameError">Report name is required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="reportType">Report Type</label>
+                    <select class="form-control" id="reportType">
+                        <option value="">Select report type</option>
+                        <option value="sales">Sales Report</option>
+                        <option value="users">User Activity</option>
+                        <option value="performance">Performance Metrics</option>
+                    </select>
+                    <div class="error-message" id="typeError">Please select a report type</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="reportDate">Date Range</label>
+                    <input type="text" class="form-control" id="reportDate" placeholder="Select date range">
+                    <div class="error-message" id="dateError">Date range is required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="reportDescription">Description</label>
+                    <textarea class="form-control" id="reportDescription" rows="3" placeholder="Enter report description"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-label">Notify Users</div>
+                    <div>
+                        <input type="checkbox" id="notifyUsers" checked>
+                        <label for="notifyUsers">Send email notification to relevant users</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="successToast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong>Success!</strong>
+            <div>Your action was completed successfully.</div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageDescription = document.getElementById('pageDescription');
+        const showModalBtn = document.getElementById('showModalBtn');
+        const exampleModal = document.getElementById('exampleModal');
+        const closeModal = document.getElementById('closeModal');
+        const reportForm = document.getElementById('reportForm');
+        const successToast = document.getElementById('successToast');
+        const successToastBtn = document.getElementById('successToastBtn');
+        const addUserBtn = document.getElementById('addUserBtn');
+        const notificationBtn = document.getElementById('notificationBtn');
+        
+        // Page titles and descriptions
+        const pageData = {
+            dashboard: {
+                title: "Dashboard Overview",
+                description: "Welcome back! Here's what's happening with your business today."
+            },
+            analytics: {
+                title: "Analytics",
+                description: "Detailed analytics and performance metrics."
+            },
+            users: {
+                title: "User Management",
+                description: "Manage your users, permissions, and access levels."
+            },
+            orders: {
+                title: "Order Management",
+                description: "View and manage all customer orders."
+            },
+            settings: {
+                title: "System Settings",
+                description: "Configure your application settings and preferences."
+            }
+        };
+        
+        // Mobile menu toggle
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+        
+        // Navigation between pages
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get the target page
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Hide all page contents
+                pageContents.forEach(content => content.classList.remove('active'));
+                
+                // Show target page
+                document.getElementById(`${targetPage}-page`).classList.add('active');
+                
+                // Update page title and description
+                pageTitle.textContent = pageData[targetPage].title;
+                pageDescription.textContent = pageData[targetPage].description;
+                
+                // Close sidebar on mobile after navigation
+                if (window.innerWidth <= 992) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+        
+        // Modal functionality
+        showModalBtn.addEventListener('click', () => {
+            exampleModal.classList.add('active');
+        });
+        
+        addUserBtn.addEventListener('click', () => {
+            // Change the modal for adding user
+            document.querySelector('.modal-title').textContent = "Add New User";
+            exampleModal.classList.add('active');
+        });
+        
+        closeModal.addEventListener('click', () => {
+            exampleModal.classList.remove('active');
+            clearFormErrors();
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === exampleModal) {
+                exampleModal.classList.remove('active');
+                clearFormErrors();
+            }
+        });
+        
+        // Form validation
+        reportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate report name
+            const reportName = document.getElementById('reportName');
+            const nameError = document.getElementById('nameError');
+            if (!reportName.value.trim()) {
+                reportName.classList.add('error');
+                nameError.classList.add('show');
+                isValid = false;
+            } else {
+                reportName.classList.remove('error');
+                nameError.classList.remove('show');
+            }
+            
+            // Validate report type
+            const reportType = document.getElementById('reportType');
+            const typeError = document.getElementById('typeError');
+            if (!reportType.value) {
+                reportType.classList.add('error');
+                typeError.classList.add('show');
+                isValid = false;
+            } else {
+                reportType.classList.remove('error');
+                typeError.classList.remove('show');
+            }
+            
+            // Validate date
+            const reportDate = document.getElementById('reportDate');
+            const dateError = document.getElementById('dateError');
+            if (!reportDate.value.trim()) {
+                reportDate.classList.add('error');
+                dateError.classList.add('show');
+                isValid = false;
+            } else {
+                reportDate.classList.remove('error');
+                dateError.classList.remove('show');
+            }
+            
+            // If form is valid
+            if (isValid) {
+                // Show success toast
+                successToast.classList.add('show');
+                
+                // Hide modal
+                exampleModal.classList.remove('active');
+                
+                // Reset form
+                reportForm.reset();
+                clearFormErrors();
+                
+                // Hide toast after 3 seconds
+                setTimeout(() => {
+                    successToast.classList.remove('show');
+                }, 3000);
+                
+                // Update dashboard with a new card (simulated)
+                setTimeout(() => {
+                    const cardsGrid = document.querySelector('.cards-grid');
+                    const newCard = document.createElement('div');
+                    newCard.className = 'card';
+                    newCard.innerHTML = `
+                        <div class="card-header">
+                            <h3 class="card-title">New Report</h3>
+                            <div class="card-icon blue">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">Ready</div>
+                        <div class="card-change positive">Just created</div>
+                    `;
+                    cardsGrid.appendChild(newCard);
+                    
+                    // Show another toast
+                    setTimeout(() => {
+                        successToast.querySelector('strong').textContent = "Report Created!";
+                        successToast.querySelector('div div').textContent = "Your new report has been generated successfully.";
+                        successToast.classList.add('show');
+                        
+                        setTimeout(() => {
+                            successToast.classList.remove('show');
+                        }, 3000);
+                    }, 500);
+                }, 500);
+            }
+        });
+        
+        // Helper function to clear form errors
+        function clearFormErrors() {
+            const errorInputs = document.querySelectorAll('.form-control.error');
+            errorInputs.forEach(input => input.classList.remove('error'));
+            
+            const errorMessages = document.querySelectorAll('.error-message.show');
+            errorMessages.forEach(message => message.classList.remove('show'));
+        }
+        
+        // Show success toast
+        successToastBtn.addEventListener('click', () => {
+            successToast.querySelector('strong').textContent = "Success!";
+            successToast.querySelector('div div').textContent = "Your action was completed successfully.";
+            successToast.classList.add('show');
+            
+            setTimeout(() => {
+                successToast.classList.remove('show');
+            }, 3000);
+        });
+        
+        // Notification button
+        notificationBtn.addEventListener('click', () => {
+            successToast.querySelector('strong').textContent = "Notifications";
+            successToast.querySelector('div div').textContent = "You have 3 new notifications.";
+            successToast.classList.add('show');
+            
+            setTimeout(() => {
+                successToast.classList.remove('show');
+            }, 3000);
+        });
+        
+        // Set default date for the form
+        document.getElementById('reportDate').value = "Jun 1, 2023 - Jun 15, 2023";
+        
+        // Simulate clickable buttons in tables
+        document.querySelectorAll('.btn-sm').forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const orderId = row.cells[0].textContent;
+                
+                successToast.querySelector('strong').textContent = "Order Details";
+                successToast.querySelector('div div').textContent = `Viewing details for ${orderId}`;
+                successToast.classList.add('show');
+                
+                setTimeout(() => {
+                    successToast.classList.remove('show');
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
